@@ -1,0 +1,51 @@
+#[build-system]  # блок для сборки и установки проекта по стандарту PEP 518
+#requires = ['poetry-core==2.2.1']  # зависимость для сборки проекта, не для работы приложения
+#build-backend = 'poetry.core.masonry.api'  # стандартный бекенд poetry
+
+[tool.poetry]
+package-mode = false  # нужна ли нам сборка пакета? пока решила что не нужна, потом решу, что нужна
+packages = [{ include = 'project_name', from = 'src' }]  # поддержка src-layout доделается как разберусь с poetry
+
+[project]
+name = 'Pause_analyser'
+version = '1.0.0'
+description = 'A script that allows you to analyze pauses in the recorded speech'
+authors = [
+    { name = 'D. Korneva', email = 'dakorneva@example.com' },
+]
+readme = 'README.md'
+
+requires-python = '==3.11.9'
+dependencies = [
+    "whisperx>=3.1.0",
+    "torch>=2.0.0",
+    "torchaudio>=2.0.0",
+    "soundfile>=0.12.1",
+]
+
+[dependency-groups]
+test = ['pytest==9.0.1']
+dev = [
+    'mypy==1.18.2',  # это статическая проверка типов
+    'ruff==0.14.0',  # это линтер для проверки стиля и ошибок кода
+    'pre-commit==4.4.0',  # это фреймворк для проверок перед коммитом
+    'black==25.11.0',  # это автоформаттер кода по PEP8
+    'isort==7.0.0'  # это автоупорядочивание импортов
+]
+
+# Инструменты - все конфигурируются из одного файла
+# Настройки pytest
+[tool.pytest.ini_options]
+testpaths = ['tests']
+addopts = '--strict-markers --tb=short'
+
+# Настройки mypy
+[tool.mypy]
+strict = true
+warn_unused_configs = true
+
+# Настройки ruff
+[tool.ruff]
+line-length = 88
+select = ['E', 'F', 'W', 'C', 'B', 'Q']
+ignore = ['E203', 'W503']
