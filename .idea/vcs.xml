@@ -2,5 +2,6 @@
 <project version="4">
   <component name="VcsDirectoryMappings">
     <mapping directory="" vcs="Git" />
+    <mapping directory="$PROJECT_DIR$/speech_pause_analyzer_project/pause_analyzer" vcs="Git" />
   </component>
 </project>
